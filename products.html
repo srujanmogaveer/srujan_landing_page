@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere - Products</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-dark" style="background: var(--gradient);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <form class="d-flex mx-auto">
+          <input class="form-control me-2" type="search" placeholder="Search products..." id="searchProducts">
+          <button class="btn btn-light"><i class="fa fa-search"></i></button>
+        </form>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa fa-heart"></i> <span id="wishlistCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fa fa-shopping-cart"></i> <span id="cartCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa fa-user"></i> Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FILTERS -->
+  <section class="container my-4">
+    <div class="row">
+      <!-- Mobile Filter Toggle -->
+      <div class="col-12 d-lg-none mobile-filter-toggle">
+        <button class="btn btn-outline-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#filtersCollapse" aria-expanded="true">
+          <i class="fa fa-filter"></i> Show Filters
+        </button>
+      </div>
+
+      <!-- Filters Sidebar -->
+      <div class="col-lg-3 col-md-4">
+        <div class="filters-sidebar collapse show" id="filtersCollapse">
+          <h5 class="mb-0">Filters</h5>
+
+          <!-- Category Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#categoryFilterContent">
+              <label class="mb-0">Category</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="categoryFilterContent">
+              <div class="mt-3">
+                <select id="filterCategory" class="form-select">
+                  <option value="all">All Categories</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="mobiles">Mobiles</option>
+                  <option value="laptops">Laptops</option>
+                  <option value="home">Home & Living</option>
+                  <option value="grocery">Grocery</option>
+                  <option value="beauty">Beauty Products</option>
+                  <option value="sports">Sports</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#priceFilterContent">
+              <label class="mb-0">Price Range</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="priceFilterContent">
+              <div class="price-slider-container">
+                <input type="range" class="form-range" id="priceRangeMin" min="0" max="100000" step="100" value="0">
+                <input type="range" class="form-range mt-2" id="priceRangeMax" min="0" max="100000" step="100" value="100000">
+                <div class="price-range-values">
+                  <span>₹<span id="minPriceValue">0</span></span>
+                  <span>₹<span id="maxPriceValue">100000</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#brandFilterContent">
+              <label class="mb-0">Brand</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="brandFilterContent">
+              <div class="mt-3">
+                <div class="form-check">
+                  <input class="form-check-input filter-brand" type="checkbox" value="all" id="brandAll" checked>
+                  <label class="form-check-label" for="brandAll">All Brands</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input filter-brand" type="checkbox" value="Apple" id="brandApple">
+                  <label class="form-check-label" for="brandApple">Apple</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input filter-brand" type="checkbox" value="Samsung" id="brandSamsung">
+                  <label class="form-check-label" for="brandSamsung">Samsung</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input filter-brand" type="checkbox" value="Nike" id="brandNike">
+                  <label class="form-check-label" for="brandNike">Nike</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input filter-brand" type="checkbox" value="Sony" id="brandSony">
+                  <label class="form-check-label" for="brandSony">Sony</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#ratingFilterContent">
+              <label class="mb-0">Rating</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="ratingFilterContent">
+              <div class="rating-filter mt-3">
+                <label class="form-check-label" for="rating5">
+                  <input class="form-check-input filter-rating" type="radio" name="filterRating" value="5" id="rating5">
+                  <span class="stars">★★★★★</span> (5)
+                </label>
+                <label class="form-check-label" for="rating4">
+                  <input class="form-check-input filter-rating" type="radio" name="filterRating" value="4" id="rating4">
+                  <span class="stars">★★★★</span> & above
+                </label>
+                <label class="form-check-label" for="rating3">
+                  <input class="form-check-input filter-rating" type="radio" name="filterRating" value="3" id="rating3">
+                  <span class="stars">★★★</span> & above
+                </label>
+                <label class="form-check-label" for="rating2">
+                  <input class="form-check-input filter-rating" type="radio" name="filterRating" value="2" id="rating2">
+                  <span class="stars">★★</span> & above
+                </label>
+                <label class="form-check-label" for="rating1">
+                  <input class="form-check-input filter-rating" type="radio" name="filterRating" value="1" id="rating1">
+                  <span class="stars">★</span> & above
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#availabilityFilterContent">
+              <label class="mb-0">Availability</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="availabilityFilterContent">
+              <div class="mt-3">
+                <div class="form-check">
+                  <input class="form-check-input filter-availability" type="checkbox" value="in-stock" id="inStock" checked>
+                  <label class="form-check-label" for="inStock">In Stock</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input filter-availability" type="checkbox" value="out-stock" id="outStock">
+                  <label class="form-check-label" for="outStock">Out of Stock</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discount Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#discountFilterContent">
+              <label class="mb-0">Discount</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="discountFilterContent">
+              <div class="discount-badges mt-3">
+                <span class="discount-badge" data-discount="10">10%+</span>
+                <span class="discount-badge" data-discount="20">20%+</span>
+                <span class="discount-badge" data-discount="30">30%+</span>
+                <span class="discount-badge" data-discount="50">50%+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#colorFilterContent">
+              <label class="mb-0">Color</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="colorFilterContent">
+              <div class="color-swatches mt-3">
+                <span class="color-swatch active" style="background: #000000;" data-color="Black" title="Black"></span>
+                <span class="color-swatch" style="background: #ffffff;" data-color="White" title="White"></span>
+                <span class="color-swatch" style="background: #0d6efd;" data-color="Blue" title="Blue"></span>
+                <span class="color-swatch" style="background: #28a745;" data-color="Green" title="Green"></span>
+                <span class="color-swatch" style="background: #dc3545;" data-color="Red" title="Red"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Filter -->
+          <div class="filter-section">
+            <div class="filter-title" data-bs-toggle="collapse" data-bs-target="#sizeFilterContent">
+              <label class="mb-0">Size</label>
+              <i class="fa fa-chevron-up filter-toggle-icon"></i>
+            </div>
+            <div class="filter-content collapse show" id="sizeFilterContent">
+              <div class="size-options mt-3">
+                <span class="size-option active" data-size="S">S</span>
+                <span class="size-option" data-size="M">M</span>
+                <span class="size-option" data-size="L">L</span>
+                <span class="size-option" data-size="XL">XL</span>
+                <span class="size-option" data-size="6">6</span>
+                <span class="size-option" data-size="7">7</span>
+                <span class="size-option" data-size="8">8</span>
+                <span class="size-option" data-size="9">9</span>
+                <span class="size-option" data-size="10">10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clear Filters Button -->
+          <button class="btn btn-outline-secondary btn-sm w-100 mt-2" id="clearFilters">
+            <i class="fa fa-times"></i> Clear All Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="col-md-9 col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 id="productSectionHeading" class="mb-0">All Products</h3>
+          <select id="filterPrice" class="form-select w-auto">
+            <option value="all">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2 product-grid" id="productGrid">
+          <!-- Product cards injected via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4" style="background: var(--gradient); color: white;">
+    <p>&copy; 2026 ShopSphere. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- JS Files -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
