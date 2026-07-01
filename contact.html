@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere - Contact Us</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-dark" style="background: var(--gradient);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa fa-heart"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fa fa-shopping-cart"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa fa-user"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTACT SECTION -->
+  <section class="container my-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Get in Touch</h2>
+      <p class="lead">We’d love to hear from you. Fill out the form below or reach us directly.</p>
+    </div>
+
+    <div class="row">
+      <!-- Contact Form -->
+      <div class="col-md-6">
+        <form id="contactForm" class="card p-4 shadow">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" id="contactName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="contactEmail" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-6">
+        <div class="card p-4 shadow">
+          <h5>Contact Information</h5>
+          <p><i class="fa fa-map-marker-alt text-primary"></i> 123 ShopSphere Street, Bengaluru, India</p>
+          <p><i class="fa fa-phone text-primary"></i> +91 98765 43210</p>
+          <p><i class="fa fa-envelope text-primary"></i> support@shopsphere.com</p>
+          <h5 class="mt-4">Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-primary"><i class="fab fa-facebook fa-2x"></i></a>
+            <a href="#" class="text-primary"><i class="fab fa-twitter fa-2x"></i></a>
+            <a href="#" class="text-primary"><i class="fab fa-instagram fa-2x"></i></a>
+            <a href="#" class="text-primary"><i class="fab fa-linkedin fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4" style="background: var(--gradient); color: white;">
+    <p>&copy; 2026 ShopSphere. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Files -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("contactName").value;
+      let email = document.getElementById("contactEmail").value;
+      let message = document.getElementById("contactMessage").value;
+
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+        Swal.fire("Invalid Email", "Please enter a valid email address.", "error");
+        return;
+      }
+
+      Swal.fire("Message Sent!", "Thank you for contacting us, " + name + ". We’ll get back to you soon.", "success");
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

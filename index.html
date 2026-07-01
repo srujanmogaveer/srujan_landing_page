@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere - Home</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-dark" style="background: var(--gradient);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <form class="d-flex mx-auto">
+          <input class="form-control me-2" type="search" placeholder="Search products..." id="searchBar">
+          <button class="btn btn-light"><i class="fa fa-search"></i></button>
+        </form>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa fa-heart"></i> <span id="wishlistCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fa fa-shopping-cart"></i> <span id="cartCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa fa-user"></i> Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DYNAMIC HERO -->
+  <header class="hero-section">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="hero-badge"><i class="fa fa-bolt"></i> New season. New energy.</span>
+          <h1 class="hero-title">Find what you love.<br><span>Make it yours.</span></h1>
+          <p class="hero-copy">Discover colorful picks, everyday essentials, and delightful deals—all gathered in one vibrant place.</p>
+<div class="hero-actions">
+            <a href="products.html" class="btn btn-light btn-lg flex-fill"><i class="fa fa-shopping-bag"></i> Shop the collection</a>
+            <a href="categories.html" class="btn btn-hero-outline btn-lg flex-fill">Explore categories</a>
+          </div>
+          <div class="hero-trust">
+            <span><i class="fa fa-truck-fast"></i> Fast delivery</span>
+            <span><i class="fa fa-shield-halved"></i> Secure checkout</span>
+            <span><i class="fa fa-rotate-left"></i> Easy returns</span>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-product-card">
+            <span class="hero-product-label">Trending now</span>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=85" alt="Trending smartwatch" fetchpriority="high">
+            <div class="hero-product-info">
+              <div><small>Smart essentials</small><h3>Style meets tech</h3></div>
+              <span class="hero-arrow"><i class="fa fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="container my-5">
+    <div class="section-heading mb-4"><span>Hand-picked for you</span><h3>Featured Products</h3></div>
+    <div class="row" id="featuredProducts">
+      <!-- Product cards will be injected via JS -->
+    </div>
+  </section>
+
+  <!-- OFFER CARDS -->
+  <section class="container my-5">
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="offer-card p-4">
+          <h4>Free Shipping</h4>
+          <p>On all orders above ₹999</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="offer-card p-4">
+          <h4>24/7 Support</h4>
+          <p>We’re here to help anytime</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="offer-card p-4">
+          <h4>Secure Payments</h4>
+          <p>Trusted by millions worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4" style="background: var(--gradient); color: white;">
+    <p>&copy; 2026 ShopSphere. All Rights Reserved.</p>
+    <p>
+      <a href="about.html" class="text-white">About</a> | 
+      <a href="contact.html" class="text-white">Contact</a>
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+22

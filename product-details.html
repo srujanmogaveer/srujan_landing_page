@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere - Product Details</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-dark" style="background: var(--gradient);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa fa-heart"></i> <span id="wishlistCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript:void(0)" id="cartSidebarToggle"><i class="fa fa-shopping-cart"></i> <span id="cartCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa fa-user"></i> Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h5 class="mb-0">Your Cart</h5>
+      <button class="btn btn-sm btn-outline-secondary" id="closeCartSidebar"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-sidebar-body" id="cartSidebarBody">
+      <!-- Cart items injected via JS -->
+    </div>
+    <div class="cart-sidebar-footer">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>Subtotal:</strong>
+        <span id="cartSidebarSubtotal">₹0</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary w-100 mb-2">View Full Cart</a>
+      <a href="checkout.html" class="btn btn-buy-now w-100">Buy Now</a>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show" id="cartBackdrop" style="display: none;"></div>
+
+  <!-- PRODUCT DETAILS -->
+  <section class="container my-5">
+    <div class="row g-4">
+      <!-- Product Images (Left Column) -->
+      <div class="col-lg-6">
+        <div class="product-gallery">
+          <img id="mainImage" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&h=800&q=85" class="img-fluid rounded shadow product-detail-image" alt="Product" loading="lazy" fetchpriority="high">
+          <div class="product-gallery-thumbs" id="productThumbnails">
+            <!-- Thumbnails injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info (Right Column) -->
+      <div class="col-lg-6 product-info-section">
+        <h1 class="product-title" id="productName">Product Name</h1>
+        <p class="text-muted mb-2" id="productCategory">Category: Electronics</p>
+
+        <div class="product-price" id="productPrice">₹59,999</div>
+
+        <div class="product-discount" id="productDiscount">20% off</div>
+
+        <div class="product-rating" id="productRating">
+          <span class="rating-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></span>
+          <span class="rating-count">(1,245 ratings & 89 reviews)</span>
+        </div>
+
+        <p class="stock-status in-stock" id="stockStatus">In Stock</p>
+
+        <div class="variant-selector" id="sizeSelector">
+          <label>Available Sizes</label>
+          <div class="variant-options">
+            <span class="variant-option active" data-size="S">S</span>
+            <span class="variant-option" data-size="M">M</span>
+            <span class="variant-option" data-size="L">L</span>
+            <span class="variant-option" data-size="XL">XL</span>
+          </div>
+        </div>
+
+        <div class="variant-selector" id="colorSelector">
+          <label>Available Colors</label>
+          <div class="variant-options">
+            <span class="variant-option active" data-color="Black"><span style="display: inline-block; width: 16px; height: 16px; background: #000; border-radius: 50%; margin-right: 6px;"></span> Black</span>
+            <span class="variant-option" data-color="White"><span style="display: inline-block; width: 16px; height: 16px; background: #fff; border: 1px solid #ddd; border-radius: 50%; margin-right: 6px;"></span> White</span>
+            <span class="variant-option" data-color="Blue"><span style="display: inline-block; width: 16px; height: 16px; background: #0d6efd; border-radius: 50%; margin-right: 6px;"></span> Blue</span>
+          </div>
+        </div>
+
+        <div class="delivery-info">
+          <p class="mb-2"><i class="fa fa-truck"></i> <strong>Delivery:</strong> Enter your PIN code to check delivery date</p>
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Enter PIN code" id="pinCode" maxlength="6">
+            <button class="btn btn-primary" type="button" id="checkPin">Check</button>
+          </div>
+          <p class="mt-2 mb-0" id="deliveryDate" style="display: none;"><i class="fa fa-calendar"></i> Estimated delivery: <strong>3-5 business days</strong></p>
+        </div>
+
+        <h5>Description</h5>
+        <p class="product-description" id="productDescription">Product description will appear here.</p>
+
+        <h5>Specifications</h5>
+        <ul id="productSpecifications" class="mb-4">
+          <!-- Specifications injected via JS -->
+        </ul>
+
+        <div class="product-actions d-flex gap-2">
+          <button class="btn btn-primary flex-fill" id="detailAddToCart">
+            <i class="fa fa-shopping-cart"></i> Add to Cart
+          </button>
+          <button class="btn btn-buy-now flex-fill" id="detailBuyNow">
+            <i class="fa fa-bolt"></i> Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <h4>Customer Reviews</h4>
+        <div id="reviews">
+          <div class="card mb-3">
+            <div class="card-body">
+              <strong>John Doe</strong>
+              <span class="text-warning">★★★★☆</span>
+              <p class="mb-0">Great value for the price, with reliable quality and a polished design.</p>
+            </div>
+          </div>
+        </div>
+        <form id="reviewForm" class="mt-3">
+          <div class="mb-3">
+            <label class="form-label">Your Review</label>
+            <textarea class="form-control" id="reviewText" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="row mt-5" id="relatedProducts">
+      <h4>Related Products</h4>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4" style="background: var(--gradient); color: white;">
+    <p>&copy; 2026 ShopSphere. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- JS Files -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopSphere - Categories</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-dark" style="background: var(--gradient);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa fa-heart"></i> <span id="wishlistCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fa fa-shopping-cart"></i> <span id="cartCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa fa-user"></i> Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CATEGORIES SECTION -->
+  <header class="category-hero">
+    <div class="category-hero-orb"></div>
+    <div class="container text-center position-relative">
+      <span class="category-eyebrow"><i class="fa fa-star"></i> Something for everyone</span>
+      <h1>Explore your happy place</h1>
+      <p>Browse collections designed around the things you love.</p>
+    </div>
+  </header>
+
+  <section class="container category-section">
+    <div class="section-heading text-center mb-5"><span>Pick your world</span><h2>Shop by Category</h2></div>
+    <div class="row g-4 category-grid">
+      <!-- Electronics -->
+      <div class="col-md-4">
+        <a href="products.html?category=Electronics" class="text-decoration-none">
+          <div class="category-card category-electronics">
+            <div class="category-icon"><i class="fa fa-laptop"></i></div>
+            <div class="category-copy"><span>Smart & connected</span><h3>Electronics</h3><p>Upgrade your everyday tech.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Fashion -->
+      <div class="col-md-4">
+        <a href="products.html?category=Fashion" class="text-decoration-none">
+          <div class="category-card category-fashion">
+            <div class="category-icon"><i class="fa fa-shirt"></i></div>
+            <div class="category-copy"><span>Wear your mood</span><h3>Fashion</h3><p>Fresh looks for every day.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Grocery -->
+      <div class="col-md-4">
+        <a href="products.html?category=Grocery" class="text-decoration-none">
+          <div class="category-card category-grocery">
+            <div class="category-icon"><i class="fa fa-basket-shopping"></i></div>
+            <div class="category-copy"><span>Freshly picked</span><h3>Grocery</h3><p>Good food, delivered simply.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Home & Living -->
+      <div class="col-md-4">
+        <a href="products.html?category=Home%20Living" class="text-decoration-none">
+          <div class="category-card category-home">
+            <div class="category-icon"><i class="fa fa-couch"></i></div>
+            <div class="category-copy"><span>Love your space</span><h3>Home & Living</h3><p>Comfort with a modern touch.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Beauty -->
+      <div class="col-md-4">
+        <a href="products.html?category=Beauty" class="text-decoration-none">
+          <div class="category-card category-beauty">
+            <div class="category-icon"><i class="fa fa-wand-magic-sparkles"></i></div>
+            <div class="category-copy"><span>Glow your way</span><h3>Beauty</h3><p>Little rituals, lovely results.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Sports -->
+      <div class="col-md-4">
+        <a href="products.html?category=Sports" class="text-decoration-none">
+          <div class="category-card category-sports">
+            <div class="category-icon"><i class="fa fa-dumbbell"></i></div>
+            <div class="category-copy"><span>Move with energy</span><h3>Sports</h3><p>Gear up and get going.</p></div>
+            <span class="category-arrow"><i class="fa fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4" style="background: var(--gradient); color: white;">
+    <p>&copy; 2026 ShopSphere. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- JS Files -->
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      let cartCount = document.getElementById("cartCount");
+      let wishlistCount = document.getElementById("wishlistCount");
+      if (cartCount) cartCount.innerText = cart.length;
+      if (wishlistCount) wishlistCount.innerText = wishlist.length;
+    });
+  </script>
+</body>
+</html>
